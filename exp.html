@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -29,7 +29,7 @@
     }
     input {
       width: 100%;
-      padding: 6px;
+      padding: 8px;
       background: #0d1117;
       color: #fff;
       border: 1px solid #30363d;
@@ -62,58 +62,74 @@
       color: #58a6ff;
       font-weight: bold;
     }
+    .error {
+      color: #f85149;
+      font-size: 16px;
+    }
   </style>
 </head>
 <body>
   <h1>⚔️ Calculadora de EXP ⚔️</h1>
   <div class="container">
     <label>Puntos de Rango (Meta)</label>
-    <input id="Meta" type="number" value="0" />
+    <input id="Meta" type="text" inputmode="numeric" value="0" />
 
     <label>EXP Actual</label>
-    <input id="EXPActual" type="number" value="0" />
+    <input id="EXPActual" type="text" inputmode="numeric" value="0" />
 
     <label>PEL</label>
-    <input id="ELP" type="number" value="0" />
+    <input id="ELP" type="text" inputmode="numeric" value="0" />
 
     <label>PB</label>
-    <input id="BP" type="number" value="0" />
+    <input id="BP" type="text" inputmode="numeric" value="0" />
 
     <label>Nivel</label>
-    <input id="Nivel" type="number" value="0" />
+    <input id="Nivel" type="text" inputmode="numeric" value="0" />
 
     <label>Liga</label>
-    <input id="Liga" type="number" value="0" />
+    <input id="Liga" type="text" inputmode="numeric" value="0" />
 
     <label>Fisura</label>
-    <input id="Fisura" type="number" value="0" />
+    <input id="Fisura" type="text" inputmode="numeric" value="0" />
 
     <label>Rango Puntos de Batalla</label>
-    <input id="PR" type="number" value="0" />
+    <input id="PR" type="text" inputmode="numeric" value="0" />
 
     <label>Cicatriz de Bot</label>
-    <input id="Cicatriz" type="number" value="0" step="0.1" />
+    <input id="Cicatriz" type="text" inputmode="decimal" value="0" />
 
     <label>Racha Inicios de Sesión</label>
-    <input id="Racha" type="number" value="0" />
+    <input id="Racha" type="text" inputmode="numeric" value="0" />
 
-    <button onclick="calcular()">Calcular Puntos de Experiencia</button>
+    <button type="button" onclick="calcular()">Calcular Puntos de Experiencia</button>
 
     <div class="resultado" id="resultado">Tus Puntos de Experiencia aparecerán aquí</div>
   </div>
 
   <script>
+    function leerEntero(id) {
+      let valor = document.getElementById(id).value.trim();
+      // Elimina puntos, comas y espacios de miles
+      let limpio = valor.replace(/[\.\,\s]/g, "");
+      return parseFloat(limpio) || 0;
+    }
+
+    function leerDecimal(id) {
+      let valor = document.getElementById(id).value.trim().replace(",", ".");
+      return parseFloat(valor) || 0;
+    }
+
     function calcular() {
-      let Meta = parseFloat(document.getElementById("Meta").value) || 0;
-      let EXPActual = parseFloat(document.getElementById("EXPActual").value) || 0;
-      let ELP = parseFloat(document.getElementById("ELP").value) || 0;
-      let BP = parseFloat(document.getElementById("BP").value) || 0;
-      let Nivel = parseFloat(document.getElementById("Nivel").value) || 0;
-      let Liga = parseFloat(document.getElementById("Liga").value) || 0;
-      let Fisura = parseFloat(document.getElementById("Fisura").value) || 0;
-      let PR = parseFloat(document.getElementById("PR").value) || 0;
-      let Cicatriz = parseFloat(document.getElementById("Cicatriz").value) || 0;
-      let Racha = parseFloat(document.getElementById("Racha").value) || 0;
+      let Meta = leerEntero("Meta");
+      let EXPActual = leerEntero("EXPActual");
+      let ELP = leerEntero("ELP");
+      let BP = leerEntero("BP");
+      let Nivel = leerEntero("Nivel");
+      let Liga = leerEntero("Liga");
+      let Fisura = leerEntero("Fisura");
+      let PR = leerEntero("PR");
+      let Cicatriz = leerDecimal("Cicatriz");
+      let Racha = leerEntero("Racha");
 
       const CONST_100000 = 100000;
       const CONST_30 = 30;
@@ -122,17 +138,17 @@
       let C = 1 - (0.05 * Cicatriz);
       let D = Racha / 10;
 
-      let denominador = B * C * D;
-      if (denominador === 0) {
-        document.getElementById("resultado").innerHTML = "Error: B, C o D no pueden ser 0";
+      if (B <= 0 || C <= 0 || D <= 0) {
+        document.getElementById("resultado").innerHTML =
+          "<span class='error'>Revisa los datos: Nivel/Liga/Fisura, Cicatriz o Racha no pueden dejar el cálculo en 0.</span>";
         return;
       }
 
-      let A = Meta / denominador;
+      let A = Meta / (B * C * D);
       let EXPTotal = Math.round((((A * 2) - (BP / CONST_30)) * CONST_100000) - ELP);
-      let EXPFaltante = EXPTotal - Math.round(EXPActual);
+      let EXPFaltante = EXPTotal - EXPActual;
 
-      let textoFaltante = Tus puntos de EXP faltante son:> 0
+      let textoFaltante = EXPFaltante > 0
         ? EXPFaltante.toLocaleString("es-CL")
         : "0 (¡Meta alcanzada!)";
 
