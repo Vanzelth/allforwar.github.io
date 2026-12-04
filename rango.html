@@ -68,7 +68,6 @@
     <label>Liga:</label><input id="liga" type="number" value="0" />
     <label>Fisura:</label><input id="fisura" type="number" value="0" />
     <label>Rango Puntos de Batalla:</label><input id="pbRango" type="number" value="0" />
-    <label>Modificador de Botín:</label><input id="modBotin" type="number" value="0" step="0.1" />
     <label>Cicatriz de Bot:</label><input id="cicatriz" type="number" value="0" step="0.1" />
     <label>Racha Inicios de Sesión:</label><input id="racha" type="number" value="0" />
 
@@ -86,17 +85,15 @@
       const liga = parseFloat(document.getElementById('liga').value) || 0;
       const fisura = parseFloat(document.getElementById('fisura').value) || 0;
       const pbRango = parseFloat(document.getElementById('pbRango').value) || 0;
-      const modBotin = parseFloat(document.getElementById('modBotin').value) || 0;
       const cicatriz = parseFloat(document.getElementById('cicatriz').value) || 0;
       const racha = parseFloat(document.getElementById('racha').value) || 0;
 
       const A = (((exp + elp) / 100000) + (bp / 30)) / 2;
       const B = (nivel + liga + fisura) + (pbRango / 5);
-      const C = 3 - modBotin;
-      const D = 1 - (0.05 * cicatriz);
-      const E = racha / 10;
+      const C = 1 - (0.05 * cicatriz);
+      const D = racha / 10;
 
-      const rango = A * B * C * D * E;
+      const rango = A * B * C * D;
       const resultado = Math.round(rango);
 
       document.getElementById('resultado').textContent = "Tu rango = " + resultado.toLocaleString();
