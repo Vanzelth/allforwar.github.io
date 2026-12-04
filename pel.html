@@ -83,11 +83,8 @@
     <label>Rango Puntos Batalla</label>
     <input type="number" id="pbRango" value="0" />
 
-    <label>Modificador Botín de Disminución</label>
-    <input type="number" step="any" id="modBotin" value="0" />
-
     <label>Cicatriz de Bot</label>
-    <input type="number" id="cicatriz" value="0" />
+    <input type="number" id="cicatriz" value="0" step="0.1" />
 
     <label>Racha Inicios de Sesión</label>
     <input type="number" id="racha" value="0" />
@@ -95,38 +92,41 @@
     <button onclick="calcularPEL()">Calcular Puntos Elites</button>
 
     <div class="resultado" id="resultado">Tus Puntos Elites aparecerán aquí</div>
-</div>
+  </div>
 
-<script>
-function calcularPEL() {
-    // Obtener valores
-    let puntosRango = parseFloat(document.getElementById("puntosRango").value) || 0;
-    let exp = parseFloat(document.getElementById("exp").value) || 0;
-    let bp = parseFloat(document.getElementById("bp").value) || 0;
-    let nivel = parseFloat(document.getElementById("nivel").value) || 0;
-    let liga = parseFloat(document.getElementById("liga").value) || 0;
-    let fisura = parseFloat(document.getElementById("fisura").value) || 0;
-    let pbRango = parseFloat(document.getElementById("pbRango").value) || 0;
-    let modBotin = parseFloat(document.getElementById("modBotin").value) || 0;
-    let cicatriz = parseFloat(document.getElementById("cicatriz").value) || 0;
-    let racha = parseFloat(document.getElementById("racha").value) || 1;
+  <script>
+    function calcularPEL() {
+      // Obtener valores
+      let puntosRango = parseFloat(document.getElementById("puntosRango").value) || 0;
+      let exp = parseFloat(document.getElementById("exp").value) || 0;
+      let bp = parseFloat(document.getElementById("bp").value) || 0;
+      let nivel = parseFloat(document.getElementById("nivel").value) || 0;
+      let liga = parseFloat(document.getElementById("liga").value) || 0;
+      let fisura = parseFloat(document.getElementById("fisura").value) || 0;
+      let pbRango = parseFloat(document.getElementById("pbRango").value) || 0;
+      let cicatriz = parseFloat(document.getElementById("cicatriz").value) || 0;
+      let racha = parseFloat(document.getElementById("racha").value) || 0;
 
-    // Fórmulas internas EXACTAS
-    let B = (nivel + liga + fisura) + (pbRango / 5);
-    let C = 3 - modBotin;
-    let D = 1 - (0.05 * cicatriz);
-    let E = racha / 10;
+      // Factores actualizados
+      let B = (nivel + liga + fisura) + (pbRango / 5);
+      let C = 1 - (0.05 * cicatriz);
+      let D = racha / 10;
 
-    // A
-    let A = puntosRango / (B * C * D * E);
+      let denominador = B * C * D;
+      if (denominador === 0) {
+        document.getElementById("resultado").innerHTML = "Error: B, C o D no pueden ser 0";
+        return;
+      }
 
-    // PEL final
-    let PEL = ((((A * 2) - (bp / 30)) * 100000) - exp);
+      // A
+      let A = puntosRango / denominador;
 
-    document.getElementById("resultado").innerHTML =
-        "PEL: " + PEL.toLocaleString("es-CL");
-}
-</script>
+      // PEL final
+      let PEL = (((A * 2) - (bp / 30)) * 100000) - exp;
 
+      document.getElementById("resultado").innerHTML =
+        "PEL: " + Math.round(PEL).toLocaleString("es-CL");
+    }
+  </script>
 </body>
 </html>
