@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -35,14 +35,15 @@
       border: 1px solid #30363d;
       border-radius: 4px;
       font-size: 14px;
+      box-sizing: border-box;
     }
     button {
       width: 100%;
-      margin-top: 15px;
+      margin-top: 20px;
       background-color: #238636;
       color: #fff;
       border: none;
-      padding: 10px;
+      padding: 12px;
       border-radius: 5px;
       cursor: pointer;
       font-size: 16px;
@@ -53,16 +54,24 @@
     .resultado {
       text-align: center;
       margin-top: 20px;
-      font-size: 22px;
+      font-size: 20px;
       color: #f0f6fc;
+      line-height: 1.6;
+    }
+    .faltante {
+      color: #58a6ff;
+      font-weight: bold;
     }
   </style>
 </head>
 <body>
   <h1>⚔️ Calculadora de EXP ⚔️</h1>
   <div class="container">
-    <label>Puntos de Rango</label>
+    <label>Puntos de Rango (Meta)</label>
     <input id="Meta" type="number" value="0" />
+
+    <label>EXP Actual</label>
+    <input id="EXPActual" type="number" value="0" />
 
     <label>PEL</label>
     <input id="ELP" type="number" value="0" />
@@ -85,4 +94,52 @@
     <label>Cicatriz de Bot</label>
     <input id="Cicatriz" type="number" value="0" step="0.1" />
 
-    <label>Racha Inicios de
+    <label>Racha Inicios de Sesión</label>
+    <input id="Racha" type="number" value="0" />
+
+    <button onclick="calcular()">Calcular Puntos de Experiencia</button>
+
+    <div class="resultado" id="resultado">Tus Puntos de Experiencia aparecerán aquí</div>
+  </div>
+
+  <script>
+    function calcular() {
+      let Meta = parseFloat(document.getElementById("Meta").value) || 0;
+      let EXPActual = parseFloat(document.getElementById("EXPActual").value) || 0;
+      let ELP = parseFloat(document.getElementById("ELP").value) || 0;
+      let BP = parseFloat(document.getElementById("BP").value) || 0;
+      let Nivel = parseFloat(document.getElementById("Nivel").value) || 0;
+      let Liga = parseFloat(document.getElementById("Liga").value) || 0;
+      let Fisura = parseFloat(document.getElementById("Fisura").value) || 0;
+      let PR = parseFloat(document.getElementById("PR").value) || 0;
+      let Cicatriz = parseFloat(document.getElementById("Cicatriz").value) || 0;
+      let Racha = parseFloat(document.getElementById("Racha").value) || 0;
+
+      const CONST_100000 = 100000;
+      const CONST_30 = 30;
+
+      let B = (Nivel + Liga + Fisura) + (PR / 5);
+      let C = 1 - (0.05 * Cicatriz);
+      let D = Racha / 10;
+
+      let denominador = B * C * D;
+      if (denominador === 0) {
+        document.getElementById("resultado").innerHTML = "Error: B, C o D no pueden ser 0";
+        return;
+      }
+
+      let A = Meta / denominador;
+      let EXPTotal = Math.round((((A * 2) - (BP / CONST_30)) * CONST_100000) - ELP);
+      let EXPFaltante = EXPTotal - Math.round(EXPActual);
+
+      let textoFaltante = Tus puntos de EXP faltante son:> 0
+        ? EXPFaltante.toLocaleString("es-CL")
+        : "0 (¡Meta alcanzada!)";
+
+      document.getElementById("resultado").innerHTML =
+        "EXP Total necesaria: " + EXPTotal.toLocaleString("es-CL") + "<br>" +
+        "<span class='faltante'>EXP Faltante: " + textoFaltante + "</span>";
+    }
+  </script>
+</body>
+</html>
